@@ -67,6 +67,29 @@ The UUID generator uses Hibernate's uuid generator under the hood. The id is a s
 property userID;
 ```
 
+### UUID Version 7 Generator
+
+The `uuid7` generator (since bx-orm 2.1.0) creates a time-ordered UUID version 7 ([RFC 9562](https://www.rfc-editor.org/rfc/rfc9562)). The id is a 36-character lowercase string with hyphens, such as `019ad3c4-7b2e-7c41-9f3a-5e8d2b6a1c07`, so use a string id column of at least 36 characters.
+
+```js
+@fieldtype( "id" )
+@generator( "uuid7" )
+@length( 36 )
+property userID;
+```
+
+Use it when you want UUID keys that sort by creation time:
+
+* The first 48 bits are the time in milliseconds, so ids increase as rows are created, even within the same millisecond. Sorting by id sorts by age.
+* New rows go at the end of the primary-key index instead of at random places, which keeps the index compact on large tables.
+* It is a standard UUID: databases, `UUID.fromString()` and other systems read it as a version 7 UUID.
+
+Like the other generators, the id is set when the entity is first saved and never changes after that.
+
+{% hint style="info" %}
+Hibernate only offers version 7 UUIDs through its Java `@UuidGenerator` annotation, which BoxLang entities do not use, so bx-orm generates the value itself.
+{% endhint %}
+
 ### Increment Generator
 
 The Increment generator uses a simple incrementing value to create identifiers. Do not use in concurrent applications, as the values may no longer be unique.
@@ -91,8 +114,9 @@ There are several lesser-known identifier generator types, including:
 * `native` - the database's own strategy: an identity column on MySQL, MariaDB, SQL Server and Derby, and a sequence on PostgreSQL and Oracle. The sequence is the shared `hibernate_sequence` with an increment of 1, as in bx-orm 1.x, or the one named by the `sequence` attribute
 * `select` - select the next value from the column denoted in `selectKey`
 * `uuid`, `uuid2` and `guid` - a UUID as a 32-character hexadecimal string
+* `uuid7` - a time-ordered UUID version 7 as a 36-character string (see [UUID Version 7 Generator](#uuid-version-7-generator))
 
-The full list of built-in generator names is: `assigned`, `foreign`, `guid`, `identity`, `increment`, `native`, `select`, `sequence`, `sequence-identity`, `uuid`, `uuid2`. Any other value is used as the fully-qualified Java class name of a custom generator. If no class with that name is on the classpath, the ORM does not start and raises an `orm.config` error.
+The full list of built-in generator names is: `assigned`, `foreign`, `guid`, `identity`, `increment`, `native`, `select`, `sequence`, `sequence-identity`, `uuid`, `uuid2`, `uuid7`. Any other value is used as the fully-qualified Java class name of a custom generator. If no class with that name is on the classpath, the ORM does not start and raises an `orm.config` error.
 
 {% hint style="warning" %}
 The legacy CFML/Lucee generator name `seqhilo` is **not** a recognized built-in generator in bx-orm. Use `@generator( "sequence" )` with a `sequence` attribute naming your database sequence instead.
