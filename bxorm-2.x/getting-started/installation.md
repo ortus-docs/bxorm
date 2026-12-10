@@ -43,6 +43,6 @@ bx-orm 2.0 is a major upgrade. To keep an application on the 1.x line, pin the m
 box install bx-orm@1
 ```
 
-Read [Upgrading to 2.0.0](../release-history/upgrading-to-2.0.0.md) before you move to 2.0.
+Read [Upgrading to 2.x](../release-history/upgrading-to-2.0.0.md) before you move to 2.0.
 
 Future pre-releases are published from the `next` branch.
