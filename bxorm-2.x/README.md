@@ -77,7 +77,7 @@ bx-orm is an open source BoxLang module with no license purchase necessary. If y
 * Supports every database Hibernate supports, from MySQL, MariaDB and PostgreSQL to SQL Server, Oracle and SQLite.
 
 {% hint style="success" %}
-New to bx-orm? Start with the [Quick Start](getting-started/quick-start.md). Upgrading from 1.x? Read [What's New in 2.0.0](release-history/whats-new-2.0.0.md) and [Upgrading to 2.0.0](release-history/upgrading-to-2.0.0.md).
+New to bx-orm? Start with the [Quick Start](getting-started/quick-start.md). Upgrading from 1.x? Read the [v2.0.0 release notes](release-history/whats-new-2.0.0.md) and [Upgrading to 2.x](release-history/upgrading-to-2.0.0.md).
 {% endhint %}
 
 ### Support

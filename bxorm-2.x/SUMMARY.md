@@ -3,10 +3,9 @@
 * [Introduction](README.md)
   * [About This Book](readme/about-this-book.md)
 * [Release History](release-history/README.md)
-  * [What's New in 2.1.0](release-history/whats-new-2.1.0.md)
-  * [What's New in 2.0.0](release-history/whats-new-2.0.0.md)
-  * [Upgrading to 2.0.0](release-history/upgrading-to-2.0.0.md)
-  * [2.x](release-history/2x.md)
+  * [v2.1.0](release-history/whats-new-2.1.0.md)
+  * [v2.0.0](release-history/whats-new-2.0.0.md)
+  * [Upgrading to 2.x](release-history/upgrading-to-2.0.0.md)
 
 ## Getting Started
 
