@@ -109,6 +109,21 @@ Version-specific dialect names such as `MySQL57`, `Oracle10g` or `DerbyTenSeven`
 
 HQL is parsed by Hibernate 7's query engine, which is stricter than Hibernate 5's. Run your queries: a query that no longer parses raises `orm.query.syntax` with the line, column and token. Named parameters that a query never uses are now logged as a warning.
 
+Comparisons are also type checked. A comparison whose two sides have different types fails with `orm.query.semantic` (`Cannot compare left expression of type ... with right expression of type ...`), where Hibernate 5 sent it to the database as written. The usual cases are a boolean property compared with `1` or `0`, and a to-one relationship compared with an id literal. bx-orm does not rewrite these literals: what `1` means depends on the database and the mapping (PostgreSQL has a native `boolean`, a `yes_no` column stores `'Y'`/`'N'`). Bind the value as a parameter instead, and bx-orm converts it to the property's type:
+
+```js
+// 1.x only
+ormExecuteQuery( "from Post p where p.released = 1" );
+ormExecuteQuery( "from Post p where p.blog = 5" );
+
+// 2.x
+ormExecuteQuery( "from Post p where p.released = :released", { released : true } );
+ormExecuteQuery( "from Post p where p.blog = :blog", { blog : blogId } );     // id or entity
+ormExecuteQuery( "from Post p where p.blog.id = :blogId", { blogId : blogId } );
+```
+
+A boolean can also use the HQL literals `true` and `false`.
+
 If you call the Hibernate API directly through `ormGetSession()` or `ormGetSessionFactory()`, review that code against the [Hibernate 7 migration guides](https://hibernate.org/orm/releases/). Those two functions return wrappers that accept BoxLang entity names and instances. A call on an entity the session does not hold still throws `org.hibernate.TransientObjectException`, as Hibernate 5 did (Hibernate 7 itself throws `IllegalArgumentException`), so code such as ColdBox's object populator keeps detecting new entities.
 
 ### 12. `proxyLazyLoading` and `lazy="extra"` No Longer Change Anything
