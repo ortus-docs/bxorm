@@ -126,6 +126,8 @@ A boolean can also use the HQL literals `true` and `false`.
 
 If you call the Hibernate API directly through `ormGetSession()` or `ormGetSessionFactory()`, review that code against the [Hibernate 7 migration guides](https://hibernate.org/orm/releases/). Those two functions return wrappers that accept BoxLang entity names and instances. A call on an entity the session does not hold still throws `org.hibernate.TransientObjectException`, as Hibernate 5 did (Hibernate 7 itself throws `IllegalArgumentException`), so code such as ColdBox's object populator keeps detecting new entities.
 
+`ormGetSessionFactory().getClassMetadata( entityName )` and `getAllClassMetadata()`, which Hibernate 6 removed, still work and return the entity's Hibernate 7 `EntityPersister`, which has the `ClassMetadata` methods. If your code decides by the class name of a property type, note that basic columns are now `BasicTypeImpl` style classes, not `StringType` or `BinaryType`. See [ORMGetSessionFactory](../reference/built-in-functions/ormgetsessionfactory.md#entity-metadata).
+
 ### 12. `proxyLazyLoading` and `lazy="extra"` No Longer Change Anything
 
 `proxyLazyLoading` is accepted but has no effect: every lazy to-one relationship is a lazy proxy. `lazy="extra"` is accepted and works like `lazy="true"`, because Hibernate 7 has no extra-lazy collections. **Check it if** you relied on `size()` of an `extra` collection not loading the collection. See [Lazy Loading](../modeling/relationships.md#lazy-loading).

@@ -12,6 +12,8 @@ The returned SessionFactory is a wrapper that knows about BoxLang entities. You 
 A call on an entity the session does not hold still throws `org.hibernate.TransientObjectException`, as Hibernate 5 did, so existing code that checks for new entities keeps working.
 {% endhint %}
 
+Hibernate 6 removed `SessionFactory.getClassMetadata()`. The wrapper still answers it, so code written for Hibernate 5 (cborm 5, mementifier) keeps working. See [Entity Metadata](#entity-metadata).
+
 ## Method Signature
 
 ```
@@ -38,6 +40,32 @@ Pass a datasource name when working with alternate datasources within the ORM ap
 ```java
 factory = ormGetSessionFactory( "admin" );
 ```
+
+## Entity Metadata
+
+Hibernate 5 had `getClassMetadata( entityName )` and `getAllClassMetadata()` on the session factory. Hibernate 6 removed them, but the factory you get from `ormGetSessionFactory()` still has both, so existing calls work unchanged:
+
+```java
+factory = ormGetSessionFactory();
+
+meta = factory.getClassMetadata( "Author" );
+meta.getEntityName();             // "Author"
+meta.getIdentifierPropertyName(); // "authorID"
+meta.getPropertyNames();          // [ "firstName", "lastName", ... ]
+meta.getPropertyType( "email" );
+
+// Every entity, keyed by entity name
+factory.getAllClassMetadata();
+```
+
+* The call is case insensitive: `getClassMetaData()` works too.
+* It takes a BoxLang entity name.
+* It returns `null` for a name that is not an entity, as Hibernate 5 did.
+* The result is the entity's Hibernate 7 `EntityPersister`. It has the Hibernate 5 `ClassMetadata` methods, such as `getPropertyNames()`, `getPropertyTypes()`, `getPropertyType()`, `hasIdentifierProperty()`, `getIdentifierPropertyName()`, `getIdentifierType()` and `getEntityName()`.
+
+The property types are Hibernate 7 classes. A collection is a `BagType`, a many-to-one is a `ManyToOneType`, but a basic column is no longer a class such as `BinaryType` or `StringType`. Code that decides by the type's class name needs a check for that.
+
+New code should use `getMappingMetamodel().getEntityDescriptor( name )`, which returns the same persister. For a BoxLang struct of an entity's metadata, use [EntityGetMetadata](entitygetmetadata.md).
 
 ## Related
 
