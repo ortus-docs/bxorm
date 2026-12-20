@@ -417,3 +417,9 @@ img[data-bxsites-lightbox]{cursor:zoom-in}
     right: 1rem;
     transform: translateY(-50%);
 }
+
+/* Platform menu in the home header: keep the bar on one row on phones */
+@media (max-width:640px){ .top .wrap{gap:8px} }
+@media (max-width:360px){ .top .wrap{gap:6px;padding:0 12px} .top .wrap .brand{font-size:0} .top .icon-btn{padding:0 8px} }
+nav.main a{white-space:nowrap}
+@media (max-width:1240px){ nav.main{display:none} }

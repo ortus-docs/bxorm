@@ -45,6 +45,7 @@
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="#themeAssetUrl( 'home.css' )#">
+<link rel="stylesheet" href="#variables.basePath#assets/platform-menu.css">
 <script type="application/ld+json">
 {
 	"@context": "https://schema.org",
@@ -71,6 +72,7 @@
     <nav class="main">
       <a href="https://bxorm.ortusbooks.com/bxorm-2.x/">Docs</a><a href="https://bxorm.ortusbooks.com/bxorm-2.x/getting-started/quick-start">Quick Start</a><a href="#variables.basePath#course/">Course</a><a href="https://bxorm.ortusbooks.com/bxorm-2.x/working-with-entities/criteria">Criteria</a><a href="https://bxorm.ortusbooks.com/bxorm-2.x/advanced/performance##boot-cache">Boot Cache</a><a href="https://bxorm.ortusbooks.com/bxorm-2.x/release-history/whats-new-2.0.0">What's New</a>
     </nav>
+    <bx:include template="includes/platform-menu.bxm">
     <div class="spacer"></div>
     <a class="search" href="https://bxorm.ortusbooks.com/bxorm-2.x/"><i class="ph-duotone ph-magnifying-glass"></i>Search the docs</a>
     <button type="button" class="icon-btn" id="themebtn" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="ph-duotone ph-sun"></i></button>
@@ -682,6 +684,7 @@ json  = <span class="f">entityToStruct</span>( ann );
 </footer>
 
 <script src="#themeAssetUrl( 'home.js' )#" defer></script>
+<script src="#variables.basePath#assets/platform-menu.js" defer></script>
 <bx:if variables.siteConfig.imageGallery ?: false>
 <script src="#moduleAssetUrl( 'image-gallery-init.js' )#" defer></script>
 </bx:if>

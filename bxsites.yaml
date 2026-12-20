@@ -46,3 +46,7 @@ lastUpdated: true
 pageActions: true
 # Click-to-enlarge lightbox for content images (and the homepage screenshots)
 imageGallery: true
+extraCss:
+    - assets/platform-menu.css
+extraJs:
+    - assets/platform-menu.js
