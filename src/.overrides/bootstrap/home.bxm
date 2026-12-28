@@ -45,7 +45,7 @@
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="#themeAssetUrl( 'home.css' )#">
-<link rel="stylesheet" href="#variables.basePath#assets/platform-menu.css">
+<bx:loop array="#variables.siteConfig.extraCss#" item="asset"><link rel="stylesheet" href="#variables.basePath##asset#"></bx:loop>
 <script type="application/ld+json">
 {
 	"@context": "https://schema.org",
@@ -684,7 +684,7 @@ json  = <span class="f">entityToStruct</span>( ann );
 </footer>
 
 <script src="#themeAssetUrl( 'home.js' )#" defer></script>
-<script src="#variables.basePath#assets/platform-menu.js" defer></script>
+<bx:loop array="#variables.siteConfig.extraJs#" item="asset"><script src="#variables.basePath##asset#" defer></script></bx:loop>
 <bx:if variables.siteConfig.imageGallery ?: false>
 <script src="#moduleAssetUrl( 'image-gallery-init.js' )#" defer></script>
 </bx:if>
